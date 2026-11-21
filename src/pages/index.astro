@@ -1,0 +1,36 @@
+---
+import SiteHeader from '../components/SiteHeader.astro';
+import HeroSection from '../components/HeroSection.astro';
+import JourneySection from '../components/JourneySection.astro';
+import SkillsSection from '../components/SkillsSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Moch Sultan Majid — Full Stack Developer</title>
+  <meta name="description" content="Moch Sultan Majid’s journey from vocational school in Cimahi to university and full-stack, DevOps, and IT leadership roles at Paninti.">
+</head>
+<body>
+  <a class="skip" href="#main-content">Skip to content</a>
+  <div class="progress" aria-hidden="true"></div>
+  <SiteHeader />
+
+  <main id="main-content" class="shell" tabindex="-1">
+    <HeroSection />
+    <JourneySection />
+    <SkillsSection />
+    <ContactSection />
+  </main>
+
+  <SiteFooter />
+
+  <script src="../scripts/reading-position.js"></script>
+</body>
+</html>

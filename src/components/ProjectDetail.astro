@@ -1,0 +1,24 @@
+---
+interface Props {
+  id: string;
+  title: string;
+  date: string;
+  featured?: boolean;
+}
+
+const { id, title, date, featured = false } = Astro.props;
+const titleId = `title-${id}`;
+---
+
+<details id={id} class:list={['disclosure', featured ? 'project-visual' : 'project-entry']}>
+  <summary class="project-toggle" aria-labelledby={titleId}>
+    <span class="grid gap-(--s2)">
+      <span class="caption">{date}</span>
+      <span class="project-title" id={titleId}>{title}</span>
+    </span>
+    <span class="toggle-icon" aria-hidden="true"></span>
+  </summary>
+  <div class="disclosure-body project-body flex flex-col gap-(--s2)">
+    <slot />
+  </div>
+</details>

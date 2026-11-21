@@ -1,0 +1,30 @@
+---
+interface Props {
+  id: string;
+  category: 'Education' | 'Career';
+  date: string;
+  month: string;
+  title: string;
+}
+
+const { id, category, date, month, title } = Astro.props;
+const titleId = `title-${id}`;
+const year = date.slice(0, 4);
+---
+
+<article id={id} class="chapter milestone grid grid-cols-1 gap-(--s3) py-[clamp(var(--s4),6vw,var(--s7))]" tabindex="-1" aria-labelledby={titleId}>
+  <div class="chapter-date">
+    <span class="chapter-label">{category}</span>
+    <time datetime={date}>
+      <span class="year">{year}</span>
+      <span class="month">{month}</span>
+    </time>
+  </div>
+  <div class="chapter-copy flex min-w-0 flex-col gap-(--s2)">
+    <div class="chapter-intro flex flex-col gap-(--s2)" data-reveal>
+      <h3 id={titleId}>{title}</h3>
+      <slot />
+    </div>
+    <slot name="projects" />
+  </div>
+</article>

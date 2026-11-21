@@ -1,0 +1,182 @@
+---
+import ProjectDetail from './ProjectDetail.astro';
+import TimelineChapter from './TimelineChapter.astro';
+---
+
+<section id="journey" aria-labelledby="journey-title">
+  <div class="journey-head">
+    <h2 id="journey-title">My journey</h2>
+    <p class="caption">2016 to today</p>
+  </div>
+
+  <div class="grid grid-cols-1 items-start min-[55rem]:grid-cols-[minmax(12rem,.8fr)_minmax(0,3fr)] min-[55rem]:gap-(--s5)">
+    <nav class="route-nav" aria-label="Jump to a chapter">
+      <p class="caption">Chapters</p>
+      <ol class="route-list">
+        <li><a href="#vocational-school"><span class="grid gap-0.5"><time datetime="2016-06">Jun 2016</time><span>School begins</span></span></a></li>
+        <li><a href="#paninti"><span class="grid gap-0.5"><time datetime="2019-09">Sep 2019</time><span>Joined Paninti</span></span></a></li>
+        <li><a href="#vocational-school-graduation"><span class="grid gap-0.5"><time datetime="2020-06">Jun 2020</time><span>Finished school</span></span></a></li>
+        <li><a href="#university"><span class="grid gap-0.5"><time datetime="2021-09">Sep 2021</time><span>University begins</span></span></a></li>
+        <li><a href="#backend"><span class="grid gap-0.5"><time datetime="2022-01">Jan 2022</time><span>Backend</span></span></a></li>
+        <li><a href="#frontend"><span class="grid gap-0.5"><time datetime="2024-05">May 2024</time><span>Frontend &amp; DevOps</span></span></a></li>
+        <li><a href="#graduation"><span class="grid gap-0.5"><time datetime="2025-09">Sep 2025</time><span>Graduation</span></span></a></li>
+        <li><a href="#lead-backend"><span class="grid gap-0.5"><time datetime="2025-11">Nov 2025</time><span>Backend lead</span></span></a></li>
+        <li><a href="#full-stack"><span class="grid gap-0.5"><time datetime="2026-05">May 2026</time><span>Full stack</span></span></a></li>
+      </ol>
+    </nav>
+    <div class="min-w-0">
+      <TimelineChapter
+        id="vocational-school"
+        category="Education"
+        date="2016-06"
+        month="June"
+        title="I started learning software engineering"
+      >
+        <p class="eyebrow">SMKN 1 Cimahi · Software Engineering</p>
+        <p>My journey started in Cimahi, where I enrolled in the Software Engineering program at SMKN 1 Cimahi. For the next three years, school was my main commitment. In September 2019, while I was still a student, I took on my first role at Paninti.</p>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="paninti"
+        category="Career"
+        date="2019-09"
+        month="September"
+        title="I joined Paninti while still in school"
+      >
+        <p class="eyebrow">Team Lead &amp; Full Stack Developer · PT Paninti Hub Indonesia</p>
+        <p>At Paninti I built REST APIs, connected applications to databases, and worked on services for customers and colleagues.</p>
+        <p>I also planned schedules, reviewed the team’s work, and presented projects. As a student, I was learning software engineering. At work, I was already responsible for what a team built together.</p>
+        <section slot="projects" class="projects" id="projects" aria-labelledby="projects-paninti" data-reveal>
+          <h4 id="projects-paninti" class="eyebrow">Projects from this role</h4>
+          <ProjectDetail id="commerce" title="The Paninti storefront" date="Sep 2019 to Jan 2022">
+            <p>I helped build the catalog, checkout, order flow, and admin tools. The project meant thinking about both the shopper placing an order and the people who had to manage it afterward.</p>
+          </ProjectDetail>
+          <ProjectDetail id="merchant" title="A workspace for merchants" date="Sep 2019 to Jan 2022">
+            <p>I helped build tools for merchants to set up stores, manage products, and handle daily operations. It gave me a view of the marketplace from the seller’s side.</p>
+          </ProjectDetail>
+          <ProjectDetail id="after-sales" title="Support after checkout" date="Sep 2019 to Jan 2022">
+            <p>I helped build the after-sales site and its customer support workflows for products purchased through Paninti. The point of entry was different from the storefront: the customer already had an order and needed help with it.</p>
+          </ProjectDetail>
+          <ProjectDetail id="articles" title="An article platform for parents" date="Sep 2019 to Jan 2022">
+            <p>I worked on content management and publishing. Parents needed somewhere to find educational articles, and editors needed the tools to prepare and publish them.</p>
+          </ProjectDetail>
+          <ProjectDetail id="careers" title="The Paninti careers site" date="Sep 2019 to Jan 2022">
+            <p>I helped build the job listings and content management features. Applicants could find open roles, while the company could manage what appeared on the site.</p>
+          </ProjectDetail>
+        </section>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="vocational-school-graduation"
+        category="Education"
+        date="2020-06"
+        month="June"
+        title="I finished vocational school"
+      >
+        <p class="eyebrow">SMKN 1 Cimahi · Software Engineering</p>
+        <p>I completed the Software Engineering program in June 2020. By then, school and work had overlapped for several months. One part of my week came to a close, while the team and applications I worked with at Paninti carried on.</p>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="university"
+        category="Education"
+        date="2021-09"
+        month="September"
+        title="I started university"
+      >
+        <p class="eyebrow">Universitas Widyatama · Information Systems</p>
+        <p>I enrolled in Information Systems at Universitas Widyatama while I was still a full-stack developer and team lead. A degree program became part of my life alongside project schedules, code reviews, and the applications I helped maintain.</p>
+        <p>I stayed at Paninti throughout university. The company stayed the same, but the work I was responsible for changed several times before I graduated.</p>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="backend"
+        category="Career"
+        date="2022-01"
+        month="January"
+        title="I moved into a backend-focused role"
+      >
+        <p class="eyebrow">Team Lead &amp; Backend Developer · PT Paninti Hub Indonesia</p>
+        <p>I stayed on as team lead and shifted my development work to the backend. I maintained existing applications and added e-commerce features, including workflows for affiliates and the teams fulfilling orders.</p>
+        <p>The checkout screen is where a customer finishes placing an order. For the systems I worked on, that’s where a different set of responsibilities begins.</p>
+        <section slot="projects" class="projects" aria-labelledby="projects-backend" data-reveal>
+          <h4 id="projects-backend" class="eyebrow">Projects from this role</h4>
+          <ProjectDetail id="affiliate" title="Affiliate workflows" date="Jan 2022 to May 2024">
+            <p>I developed backend features for the e-commerce affiliate workflow. My work was in the services behind the storefront, where the new features had to fit an existing application.</p>
+          </ProjectDetail>
+          <ProjectDetail id="fulfillment" title="Order fulfillment" date="Jan 2022 to May 2024">
+            <p>I developed backend features for fulfillment, the workflow that carries an order forward after checkout. The work focused on the steps the business needs to process the purchase.</p>
+          </ProjectDetail>
+        </section>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="frontend"
+        category="Career"
+        date="2024-05"
+        month="May"
+        title="My work expanded from screens to infrastructure"
+      >
+        <p class="eyebrow">Frontend Developer · DevOps · IT Department Manager</p>
+        <p>I moved into frontend development and worked on responsive interfaces for e-commerce and partner management. I was closer to the screens customers, merchants, and staff used day to day.</p>
+        <p>I also took on cloud infrastructure, deployment pipelines, monitoring, vendor services, and renewals. My responsibilities now covered both the interface people saw and the infrastructure that kept it available.</p>
+        <section slot="projects" class="projects" aria-labelledby="projects-frontend" data-reveal>
+          <h4 id="projects-frontend" class="eyebrow">Projects from this role</h4>
+          <ProjectDetail id="pos" title="A point-of-sale platform" date="May 2024 to Nov 2025">
+            <p>I helped develop a new POS platform for Paninti’s e-commerce operations. The person at the screen was processing a sale, a different context from browsing an online catalog.</p>
+          </ProjectDetail>
+          <ProjectDetail id="partner-learning" title="A learning portal for partners" date="May 2024 to Nov 2025">
+            <p>I helped develop a new education platform for company partners, giving training its own place alongside the tools partners used to manage their work.</p>
+          </ProjectDetail>
+        </section>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="graduation"
+        category="Education"
+        date="2025-09"
+        month="September"
+        title="I graduated from Widyatama"
+      >
+        <p class="eyebrow">Universitas Widyatama · Bachelor’s degree in Information Systems</p>
+        <p>I completed my Information Systems degree four years after enrolling. When I started, I was a full-stack developer and team lead. By graduation, my work had grown to include frontend development, cloud operations, and managing the IT department.</p>
+        <p>University ended in September. Two months later, I took on a new engineering role at Paninti.</p>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="lead-backend"
+        category="Career"
+        date="2025-11"
+        month="November"
+        title="I became Lead Backend Developer"
+      >
+        <p class="eyebrow">Lead Backend Developer · DevOps · IT Department Manager</p>
+        <p>I returned to backend development as lead while continuing to handle DevOps and IT management. I started working on Distribution Partner, a platform shaped around the day-to-day work of ordering from distributors and managing what comes next.</p>
+        <section slot="projects" class="projects" aria-labelledby="projects-lead-backend" data-reveal>
+          <h4 id="projects-lead-backend" class="eyebrow">Projects from this role</h4>
+          <ProjectDetail id="distribution" title="Distribution Partner" date="Nov 2025 onward" featured>
+            <p>I worked on the platform as lead backend developer and continued as a full-stack developer. It brings together purchasing from distributors, stock management, transaction tracking, and invoicing in workflows tailored to Paninti’s operations.</p>
+            <ol class="workflow" aria-label="Distribution Partner workflow">
+              <li>Purchase products</li>
+              <li>Manage stock</li>
+              <li>Track transactions</li>
+              <li>Generate invoices</li>
+            </ol>
+          </ProjectDetail>
+        </section>
+      </TimelineChapter>
+
+      <TimelineChapter
+        id="full-stack"
+        category="Career"
+        date="2026-05"
+        month="May"
+        title="I returned to full-stack development"
+      >
+        <p class="eyebrow">Full Stack Developer · DevOps · IT Department Manager</p>
+        <p>I continued developing Distribution Partner in a full-stack role. I worked across the application, maintained existing platforms, and kept my responsibilities for cloud infrastructure and IT operations.</p>
+        <p>I had moved between frontend and backend roles over the years. In this role I could work on both sides again and follow a feature from the interface through to the services it depends on.</p>
+      </TimelineChapter>
+    </div>
+  </div>
+</section>
