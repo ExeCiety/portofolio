@@ -12,7 +12,7 @@ const titleId = `title-${id}`;
 const year = date.slice(0, 4);
 ---
 
-<article id={id} class="chapter milestone grid grid-cols-1 gap-(--s3) py-[clamp(var(--s4),6vw,var(--s7))]" tabindex="-1" aria-labelledby={titleId}>
+<article id={id} class="chapter milestone" tabindex="-1" aria-labelledby={titleId}>
   <div class="chapter-date">
     <span class="chapter-label">{category}</span>
     <time datetime={date}>

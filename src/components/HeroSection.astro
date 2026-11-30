@@ -1,21 +1,42 @@
-<section id="about" class="grid grid-cols-1 items-center gap-(--s4) py-[clamp(var(--s5),8vw,var(--s7))] min-[43rem]:grid-cols-[minmax(0,1fr)_minmax(0,.85fr)] min-[43rem]:gap-(--s5)" aria-labelledby="hero-title">
-  <div class="flex min-w-0 flex-col gap-(--s3)">
-    <p class="eyebrow">Bandung, West Java</p>
-    <h1 id="hero-title">Moch Sultan<br><em>Majid.</em></h1>
-    <div class="grid gap-(--s1)">
-      <p class="hero-role">Full Stack Developer · DevOps · IT Department Manager</p>
-      <p class="intro">I joined Paninti before I finished vocational school. Since then, I’ve built storefronts and partner platforms, led engineering teams, and taken on the infrastructure behind the applications.</p>
+---
+import portrait from '../assets/moch-sultan-majid-character.webp';
+---
+
+<section id="about" class="hero" aria-labelledby="hero-title">
+  <div class="intro-layout">
+    <div class="intro-copy">
+      <h1 id="hero-title">Moch Sultan <br class="hero-break" />Majid</h1>
+      <p class="hero-role">Full Stack Developer, DevOps, and IT Department Manager</p>
+      <p class="intro">I joined Paninti before I finished vocational school and went on to build storefronts and partner platforms, lead engineering teams, and manage the infrastructure behind those applications.</p>
+      <div class="hero-actions">
+        <a class="read-link" href="#projects">View projects</a>
+        <a class="text-link" href="#journey">Read my story</a>
+      </div>
     </div>
-    <a class="read-link" href="#journey">Read my story <span aria-hidden="true">↓</span></a>
+
+    <figure class="portrait-figure">
+      <div class="portrait-stage" data-portrait-stage>
+        <div class="portrait-frame">
+          <img src={portrait.src} width={portrait.width} height={portrait.height} alt="Stylized portrait of Moch Sultan Majid in a graphite sweater and white collar" fetchpriority="high" />
+        </div>
+      </div>
+      <figcaption class="portrait-caption">
+        <button class="portrait-tilt" data-portrait-tilt type="button" aria-pressed="false" hidden>Tilt frame</button>
+        <span>Bandung, West Java</span>
+      </figcaption>
+    </figure>
   </div>
-  <nav class="cover min-w-0" aria-label="Timeline shortcuts">
-    <p class="cover-head"><span>Milestones</span><span>2016 to today</span></p>
+
+  <nav class="cover" aria-label="Timeline shortcuts">
+    <p class="cover-title">Milestones</p>
     <ol class="cover-route">
-      <li style="--stop: 0; --next-stop: 3"><a href="#vocational-school"><span>School</span><span class="caption">2016</span></a></li>
-      <li style="--stop: 3; --next-stop: 1"><a href="#paninti"><span>Paninti</span><span class="caption">2019</span></a></li>
-      <li style="--stop: 1; --next-stop: 4"><a href="#university"><span>University</span><span class="caption">2021</span></a></li>
-      <li style="--stop: 4; --next-stop: 2"><a href="#graduation"><span>Degree</span><span class="caption">2025</span></a></li>
-      <li style="--stop: 2"><a href="#full-stack"><span>Full Stack</span><span class="caption">2026</span></a></li>
+      <li><a href="#vocational-school"><span class="caption">2016</span><span>School</span></a></li>
+      <li><a href="#paninti"><span class="caption">2019</span><span>Paninti</span></a></li>
+      <li><a href="#university"><span class="caption">2021</span><span>University</span></a></li>
+      <li><a href="#graduation"><span class="caption">2025</span><span>Degree</span></a></li>
+      <li><a href="#full-stack"><span class="caption">2026</span><span>Full Stack</span></a></li>
     </ol>
   </nav>
 </section>
+
+<script src="../scripts/portrait-preview.js"></script>
