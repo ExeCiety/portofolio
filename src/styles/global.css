@@ -2,6 +2,7 @@
 /* Critique: lead with the work, then use the framed portrait to introduce the person behind the work. */
 /* Hallmark · reworded "Moch Sultan Majid." to "Moch Sultan Majid" · remove forced emphasis and retain the full name */
 @import "tailwindcss";
+@source not "../../public/skill-icons";
 
 :root {
   --paper: #f9f7f2;

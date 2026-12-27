@@ -1,6 +1,12 @@
 ---
 import ProjectDetail from './ProjectDetail.astro';
 import TimelineChapter from './TimelineChapter.astro';
+
+interface Props {
+  mac?: boolean;
+}
+
+const { mac = false } = Astro.props;
 ---
 
 <section id="journey" aria-labelledby="journey-title">
@@ -151,17 +157,43 @@ import TimelineChapter from './TimelineChapter.astro';
         title="I became Lead Backend Developer"
       >
         <p class="chapter-context">Lead Backend Developer, DevOps, and IT Department Manager</p>
-        <p>I returned to backend development as lead while continuing to handle DevOps and IT management. I started working on Distribution Partner, a platform shaped around the day-to-day work of ordering from distributors and managing what comes next.</p>
+        <p>I returned to backend development as lead while continuing to handle DevOps and IT management. {mac
+          ? 'I started working on Distribution Partner, a platform that connects distributor sales to retail stores with purchasing from suppliers.'
+          : 'I started working on Distribution Partner, a platform shaped around the day-to-day work of ordering from distributors and managing what comes next.'}</p>
         <section slot="projects" class="projects" aria-labelledby="projects-lead-backend" data-reveal>
           <h4 id="projects-lead-backend" class="chapter-context">Projects from this role</h4>
           <ProjectDetail id="distribution" title="Distribution Partner" date="Nov 2025 onward" featured>
-            <p>I worked on the platform as lead backend developer and continued as a full-stack developer. It brings together purchasing from distributors, stock management, transaction tracking, and invoicing in workflows tailored to Paninti’s operations.</p>
-            <ol class="workflow" aria-label="Distribution Partner workflow">
-              <li>Purchase products</li>
-              <li>Manage stock</li>
-              <li>Track transactions</li>
-              <li>Generate invoices</li>
-            </ol>
+            {mac ? (
+              <>
+                <p>I began working on Distribution Partner as lead backend developer and continued as a full-stack developer. The platform helps distributors sell to retail stores and buy inventory from suppliers.</p>
+                <section class="distribution-workflow">
+                  <h4>Sales to Retail Stores</h4>
+                  <ul>
+                    <li>Manage products and track inventory at each branch.</li>
+                    <li>Record sales to retail stores and accept cash payments.</li>
+                    <li>Issue invoices with agreed payment terms (TOP) and record payments in full or in installments.</li>
+                  </ul>
+                </section>
+                <section class="distribution-workflow">
+                  <h4>Purchasing from Suppliers</h4>
+                  <ul>
+                    <li>Create and manage purchase orders (POs).</li>
+                    <li>Record goods receipts and supplier invoices.</li>
+                    <li>Record supplier payments in full or in installments.</li>
+                  </ul>
+                </section>
+              </>
+            ) : (
+              <>
+                <p>I worked on the platform as lead backend developer and continued as a full-stack developer. It brings together purchasing from distributors, stock management, transaction tracking, and invoicing in workflows tailored to Paninti’s operations.</p>
+                <ol class="workflow" aria-label="Distribution Partner workflow">
+                  <li>Purchase products</li>
+                  <li>Manage stock</li>
+                  <li>Track transactions</li>
+                  <li>Generate invoices</li>
+                </ol>
+              </>
+            )}
           </ProjectDetail>
         </section>
       </TimelineChapter>

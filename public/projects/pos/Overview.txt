@@ -1,0 +1,4 @@
+A point-of-sale platform
+May 2024 to Nov 2025
+
+I helped develop a new POS platform for Paninti’s e-commerce operations. The person at the screen was processing a sale, a different context from browsing an online catalog.

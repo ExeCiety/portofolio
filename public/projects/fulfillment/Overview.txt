@@ -1,0 +1,4 @@
+Order fulfillment
+Jan 2022 to May 2024
+
+I developed backend features for fulfillment, the workflow that carries an order forward after checkout. The work focused on the steps the business needs to process the purchase.

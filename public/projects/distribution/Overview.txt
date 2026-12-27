@@ -1,0 +1,14 @@
+Distribution Partner
+Nov 2025 onward
+
+I began working on Distribution Partner as lead backend developer and continued as a full-stack developer. The platform helps distributors sell to retail stores and buy inventory from suppliers.
+
+Sales to Retail Stores
+- Manage products and track inventory at each branch.
+- Record sales to retail stores and accept cash payments.
+- Issue invoices with agreed payment terms (TOP) and record payments in full or in installments.
+
+Purchasing from Suppliers
+- Create and manage purchase orders (POs).
+- Record goods receipts and supplier invoices.
+- Record supplier payments in full or in installments.

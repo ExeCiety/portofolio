@@ -1,0 +1,176 @@
+---
+import JourneySection from '../components/JourneySection.astro';
+import MacSkills from '../components/MacSkills.astro';
+import ContactSection from '../components/ContactSection.astro';
+import portrait from '../assets/moch-sultan-majid-illustration.webp';
+import '../styles/mac.css';
+
+const apps = [
+  { id: 'about', label: 'About', icon: 'notes' },
+  { id: 'journey', label: 'Timeline', icon: 'timeline' },
+  { id: 'projects', label: 'Projects', icon: 'folder' },
+  { id: 'skills', label: 'Skills', icon: 'skills' },
+  { id: 'contact', label: 'Contact', icon: 'contact' },
+  { id: 'preview', label: 'Preview', icon: 'picture' },
+  { id: 'textedit', label: 'TextEdit', icon: 'document' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17293c">
+  <title>Moch Sultan Majid — Portfolio Desktop</title>
+  <meta name="description" content="Explore Moch Sultan Majid’s career, projects, and skills in an interactive portfolio desktop.">
+  <script is:inline>
+    try {
+      const root = document.documentElement;
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !sessionStorage.getItem('mac-boot-seen')) {
+        root.dataset.bootPending = '';
+        setTimeout(() => { delete root.dataset.bootPending; }, 1000);
+      }
+    } catch {
+      // Show the lock screen immediately if session storage is unavailable.
+    }
+  </script>
+</head>
+<body>
+  <section class="boot-intro" id="boot-intro" aria-label="Portfolio startup" hidden>
+    <div class="boot-mark" aria-hidden="true">
+      <div class="boot-monogram">MSM</div>
+      <div class="boot-track"><span></span></div>
+    </div>
+    <button type="button" class="boot-skip">Skip <span aria-hidden="true">→</span></button>
+  </section>
+  <div class="wallpapers" aria-hidden="true"><div></div><div></div></div>
+  <main class="lock" id="lock">
+    <div class="lock-date" data-date></div>
+    <time class="lock-clock" data-clock></time>
+    <div class="identity">
+      <img src={portrait.src} width="88" height="88" alt="" fetchpriority="high">
+      <h1>Moch Sultan Majid</h1>
+      <button class="enter" type="button" disabled>Enter desktop <span aria-hidden="true">→</span></button>
+    </div>
+  </main>
+
+  <main id="desktop" hidden>
+    <header class="menubar">
+      <button type="button" class="owner" data-open="about">Moch Sultan Majid</button>
+      <span id="active-app">Desktop</span>
+      <details class="clock-menu">
+        <summary><time data-clock></time></summary>
+        <div>
+          <button type="button" data-lock>Lock screen</button>
+        </div>
+      </details>
+    </header>
+    <div class="workspace" id="workspace">
+      <nav class="shortcuts" aria-label="Desktop shortcuts">
+        {apps.filter(app => app.id !== 'preview' && app.id !== 'textedit').map(app => <button type="button" data-open={app.id}>
+          <span class:list={['app-icon', app.icon]} aria-hidden="true"><i></i></span>
+          <span>{app.label}</span>
+        </button>)}
+      </nav>
+      {apps.map(app => (
+        <section class="app-window" id={`app-${app.id}`} data-app={app.id} aria-labelledby={`window-${app.id}`} hidden>
+          <header class="titlebar">
+            <div class="traffic">
+              <button type="button" data-window="close" aria-label={`Close ${app.label}`} title="Close">×</button>
+              <button type="button" data-window="minimize" aria-label={`Minimize ${app.label}`} title="Minimize">−</button>
+              <button type="button" data-window="maximize" aria-label={`Maximize ${app.label}`} title="Maximize">+</button>
+            </div>
+            <button class="phone-back" type="button" data-back>‹ Back</button>
+            <h2 id={`window-${app.id}`} tabindex="-1">{app.label === 'about' ? 'Notes' : app.label === 'projects' ? 'Finder · Projects' : app.label}</h2>
+            <button class="phone-home" type="button" data-home>Home</button>
+            <details class="window-options">
+              <summary aria-label="Window position and size">•••</summary>
+              <div>
+                <label>Left <input type="number" data-geometry="x" step="10"></label>
+                <label>Top <input type="number" data-geometry="y" step="10"></label>
+                <label>Width <input type="number" data-geometry="w" step="10" min="300"></label>
+                <label>Height <input type="number" data-geometry="h" step="10" min="210"></label>
+              </div>
+            </details>
+          </header>
+          <div class="app-body" tabindex="0" aria-label={`${app.label} content`}>
+            {app.id === 'about' && (
+              <>
+                <div class="app-caption">On this Mac <span>›</span> About</div>
+                <div class="about-profile">
+                  <div>
+                    <h3>Moch Sultan Majid</h3>
+                    <p class="profile-role">Full Stack Developer, DevOps, and IT Department Manager</p>
+                    <p class="profile-bio">My work spans building storefronts and partner platforms, leading engineering teams, and managing the infrastructure behind those applications. I joined Paninti while I was still in vocational school and have worked across frontend, backend, and IT operations.</p>
+                  </div>
+                  <figure class="portrait-figure">
+                    <button type="button" class="portrait-open" data-open="preview" data-preview-file="portrait" aria-label="Open portrait in Preview" aria-controls="app-preview">
+                      <img src={portrait.src} width={portrait.width} height={portrait.height} alt="Illustrated portrait of Moch Sultan Majid in a charcoal sweater">
+                    </button>
+                    <figcaption>Bandung, West Java</figcaption>
+                  </figure>
+                </div>
+              </>
+            )}
+            {app.id === 'journey' && <JourneySection mac />}
+            {app.id === 'projects' && (
+              <div class="finder">
+                <nav aria-label="Project folders"><h3 tabindex="-1">All projects</h3></nav>
+                <div class="project-content" hidden>
+                  <button class="project-back" type="button" data-project-list>‹ Projects</button>
+                </div>
+              </div>
+            )}
+            {app.id === 'skills' && <MacSkills />}
+            {app.id === 'contact' && <ContactSection />}
+            {app.id === 'textedit' && (
+              <section class="text-document" aria-labelledby="document-name">
+                <header>
+                  <div><h3 id="document-name">Overview.txt</h3><p data-document-project></p></div>
+                  <a data-document-download download="Overview.txt">Download</a>
+                </header>
+                <pre data-document-content aria-live="polite"></pre>
+              </section>
+            )}
+            {app.id === 'preview' && (
+              <>
+                <figure class="portrait-preview" data-preview-item="portrait">
+                  <figcaption><strong>Moch Sultan Majid</strong><span>{portrait.width} × {portrait.height} px</span></figcaption>
+                  <div class="preview-image">
+                    <img src={portrait.src} width={portrait.width} height={portrait.height} alt="Illustrated portrait of Moch Sultan Majid in a charcoal sweater" loading="lazy">
+                  </div>
+                </figure>
+                <figure class="portrait-preview" data-preview-item="storefront-image" hidden>
+                  <figcaption><strong>Storefront preview.webp</strong><span>Current public storefront · paninti.com</span></figcaption>
+                  <div class="preview-image">
+                    <img src="/projects/commerce/storefront-preview.webp" alt="Screenshot of the public Paninti storefront" loading="lazy">
+                  </div>
+                </figure>
+                <figure class="portrait-preview" data-preview-item="storefront-demo" hidden>
+                  <figcaption><strong>Storefront demo.mp4</strong><span>Current public storefront · paninti.com</span></figcaption>
+                  <div class="preview-image">
+                    <video controls playsinline preload="none" data-source="/projects/commerce/storefront-demo.mp4" poster="/projects/commerce/storefront-preview.webp" aria-label="Silent video walkthrough of the public Paninti storefront">
+                      <a href="/projects/commerce/storefront-demo.mp4">Open the video file</a>
+                    </video>
+                  </div>
+                </figure>
+              </>
+            )}
+          </div>
+          {['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'].map(edge => <span class="resize" data-edge={edge} aria-hidden="true"></span>)}
+        </section>
+      ))}
+    </div>
+    <div class="dock-shelf">
+      <nav class="dock" aria-label="Dock">
+        {apps.map(app => <button type="button" data-open={app.id} aria-controls={`app-${app.id}`}>
+          <span class:list={['app-icon', app.icon]} aria-hidden="true"><i></i></span>
+          <span class="dock-label">{app.label}</span>
+        </button>)}
+      </nav>
+    </div>
+  </main>
+  <script src="../scripts/mac.js"></script>
+</body>
+</html>

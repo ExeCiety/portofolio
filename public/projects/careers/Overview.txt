@@ -1,0 +1,4 @@
+The Paninti careers site
+Sep 2019 to Jan 2022
+
+I helped build the job listings and content management features. Applicants could find open roles, while the company could manage what appeared on the site.

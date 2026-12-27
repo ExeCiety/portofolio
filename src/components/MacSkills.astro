@@ -1,0 +1,77 @@
+---
+const groups = [
+  { title: 'Backend', tone: 'blue', icon: '>_', tools: [
+    { label: 'PHP / Laravel', marks: ['php', 'laravel'] },
+    { label: 'Node.js / Express', marks: ['nodejs', 'express'] },
+    { label: 'JavaScript', marks: ['javascript'] },
+    { label: 'TypeScript', marks: ['typescript'] },
+    { label: 'Go / Gin', marks: ['go', 'gin'] },
+  ] },
+  { title: 'Frontend', tone: 'violet', icon: '▣', tools: [
+    { label: 'Vue / Nuxt.js', marks: ['vuejs', 'nuxtjs'] },
+    { label: 'React / Next.js', marks: ['react', 'nextjs'] },
+  ] },
+  { title: 'Infrastructure & Deployment', tone: 'teal', icon: '☁︎', tools: [
+    { label: 'AWS Cloud', marks: ['amazonwebservices'] },
+    { label: 'Jenkins', marks: ['jenkins'] },
+  ] },
+  { title: 'Foundational Knowledge', tone: 'amber', icon: '◇', tools: [
+    { label: 'Java / Spring Boot', marks: ['java', 'spring'] },
+    { label: 'Rust / Axum', marks: ['rust', 'axum'] },
+  ] },
+];
+const courses = [
+  ['RabbitMQ', 'rabbitmq'],
+  ['Go', 'go'],
+  ['Laravel', 'laravel'],
+  ['Jenkins', 'jenkins'],
+  ['Spring Boot', 'spring'],
+  ['Rust', 'rust'],
+  ['Node.js', 'nodejs'],
+];
+---
+
+<section id="skills" aria-labelledby="skills-title">
+  <h3 id="skills-title">Tools I work with</h3>
+  <div class="skill-grid">
+    {groups.map(group => (
+      <section class="skill-card" data-tone={group.tone}>
+        <h4><span class="skill-symbol" aria-hidden="true">{group.icon}</span>{group.title}</h4>
+        <ul class="skill-tags">
+          {group.tools.map(tool => (
+            <li>
+              <span class="skill-marks" aria-hidden="true">
+                {tool.marks.map(mark => mark === 'axum'
+                  ? <span class="skill-monogram">Ax</span>
+                  : <img src={`/skill-icons/${mark}.png`} width="16" height="16" alt="">)}
+              </span>
+              <span>{tool.label}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="skill-extra">
+    <section class="skill-card">
+      <h4>Courses</h4>
+      <p>Udemy courses by Programmer Zaman Now</p>
+      <ul class="skill-tags">
+        {courses.map(([label, mark]) => (
+          <li>
+            <span class="skill-marks" aria-hidden="true"><img src={`/skill-icons/${mark}.png`} width="16" height="16" alt=""></span>
+            <span>{label}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <section class="skill-card">
+      <h4>Languages</h4>
+      <dl class="skill-languages">
+        <div><dt>Indonesian</dt><dd>Native</dd></div>
+        <div><dt>English</dt><dd>Intermediate</dd></div>
+      </dl>
+    </section>
+  </div>
+</section>

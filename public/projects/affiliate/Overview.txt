@@ -1,0 +1,4 @@
+Affiliate workflows
+Jan 2022 to May 2024
+
+I developed backend features for the e-commerce affiliate workflow. My work was in the services behind the storefront, where the new features had to fit an existing application.

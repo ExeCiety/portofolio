@@ -1,0 +1,8 @@
+Devicon 2.18.0, https://github.com/devicons/devicon
+Icons selected from the MIT-licensed project and rasterized for this portfolio.
+See LICENSE-devicon.txt for copyright and license.
+
+Gin-Gonic Framework Logo by Javier Provecho, https://github.com/gin-gonic/logo
+Resized and padded for display. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+The original credits the Go gopher eyes to Renee French under CC BY 3.0.
+See LICENSE-gin.txt for the Gin logo license.

@@ -1,0 +1,6 @@
+The Paninti storefront
+Sep 2019 to Jan 2022
+
+I helped build the catalog, checkout, order flow, and admin tools. The project meant thinking about both the shopper placing an order and the people who had to manage it afterward.
+
+Live storefront: https://paninti.com/

@@ -1,0 +1,4 @@
+An article platform for parents
+Sep 2019 to Jan 2022
+
+I worked on content management and publishing. Parents needed somewhere to find educational articles, and editors needed the tools to prepare and publish them.
